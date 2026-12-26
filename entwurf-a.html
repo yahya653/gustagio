@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gustaggio: Pizza und Pasta in Leonberg, Sindelfingen und Herrenberg</title>
+<meta name="description" content="Handgezogene Steinofenpizza, hausgemachte Pasta aus dem Parmesanlaib und Bar. Tisch in Leonberg, Sindelfingen oder Herrenberg direkt online reservieren.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#544d30">
+<link rel="icon" href="assets/img/g.webp">
+<link rel="preload" as="image" href="assets/img/laib-2.webp">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/core.css">
+<style>
+:root{
+  --olive:#544d30;--moss:#8f8c45;--wine:#571615;--milk:#e7eadb;--earth:#302223;
+  --display:'Bodoni Moda',Didot,serif;--text:'Zilla Slab',Rockwell,serif;
+  --pad:clamp(1.25rem,5vw,5rem);
+  --sheet:var(--milk);--sheet-ink:var(--earth);--sheet-back:rgba(48,34,35,.72);--sheet-h:500 1.9rem/1.1 var(--display);
+  /* Streifenrapport der echten Speisekarte */
+  --stripe:repeating-linear-gradient(90deg,var(--wine) 0 6px,var(--olive) 6px 11px,var(--wine) 11px 19px,var(--olive) 19px 28px,var(--moss) 28px 64px,var(--olive) 64px 73px,var(--wine) 73px 81px,var(--olive) 81px 86px,var(--wine) 86px 94px,var(--olive) 94px 254px);
+}
+body{background:var(--milk);color:var(--earth);font:400 1.125rem/1.55 var(--text)}
+h2{font:500 clamp(2.4rem,5.4vw,4.6rem)/1.02 var(--display);letter-spacing:-.02em;text-wrap:balance}
+h3{font:500 1.6rem/1.15 var(--display)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.6rem;border:0;background:var(--wine);color:var(--milk);font-weight:600;font-size:1.1rem;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:#741f1d}.btn:active{transform:scale(.98)}
+.btn.light{background:var(--milk);color:var(--wine)}.btn.light:hover{background:#fff}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+
+/* Bühne */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#14100d;color:var(--milk);isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:sepia(.28) brightness(.72);animation:zoom 3.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zoom{from{transform:scale(1.18)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#14100db3,#14100d26 30%,#14100d40 55%,#14100de6)}
+.hero>img{z-index:-2}
+#curtain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.top{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1.4rem var(--pad);z-index:2}
+.top img{width:clamp(170px,17vw,250px)}
+.top nav{display:flex;gap:1.6rem}.top nav a{text-decoration:none;padding:.6rem 0;text-shadow:0 1px 6px #0008}
+.top nav a:hover{text-decoration:underline}
+.top .state{justify-self:end;text-shadow:0 1px 6px #0008}
+.stage{position:absolute;inset:auto 0 0;padding:0 var(--pad) clamp(1.5rem,5vh,3.5rem);text-align:center;z-index:2;animation:rise 1s 1.35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+h1{font:400 clamp(2.9rem,7.6vw,7.4rem)/.95 var(--display);letter-spacing:-.035em;margin:0 auto clamp(1.4rem,3.5vh,2.4rem);max-width:12ch;text-shadow:0 2px 30px #0009}
+.sentence{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem .5rem;background:var(--milk);color:var(--earth);padding:.7rem .7rem .7rem 1.5rem;font-size:1.25rem;text-align:left}
+.sentence select{appearance:none;border:0;border-bottom:2px solid var(--moss);border-radius:0;background:none;font-weight:600;color:var(--wine);padding:.45rem .2rem;min-height:44px;cursor:pointer}
+.sentence select:hover{background:#d7dbc4}
+.sentence .btn{margin-left:.6rem}
+
+/* Karte */
+.menu{padding:clamp(4rem,9vw,8rem) var(--pad);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2rem clamp(2rem,6vw,6rem)}
+.menu-head{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem}
+.menu-head p{max-width:42ch}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin-bottom:1rem}
+.tabs button{background:none;border:0;padding:.55rem 0;font:italic 400 1.45rem/1.2 var(--display);color:#6b6244;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--wine);border-color:var(--wine)}
+.filter{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.filter button{min-height:44px;padding:.35rem 1rem;background:none;border:1.5px solid #8c8567}
+.filter button[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:var(--milk)}
+.dish{display:grid;grid-template-columns:1fr auto auto;gap:0 1.1rem;align-items:start;padding:.95rem .8rem;margin:0 -.8rem;transition:background .2s}
+.dish:hover,.dish.on{background:#d9ddc7}
+.dish h3{font:600 1.2rem/1.3 var(--text)}
+.dish p{font-size:1.02rem;color:#574a3c;max-width:52ch}
+.dish .price{font-weight:600;white-space:nowrap}
+.dish button{width:44px;height:44px;margin:-.45rem 0;border:1.5px solid var(--olive);border-radius:50%;background:none;font-size:1.35rem;line-height:1;transition:transform .25s,background .2s}
+.dish button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--milk);transform:rotate(45deg)}
+.dish .thumb{display:none}
+.empty{padding:2rem 0}
+.pane{position:sticky;top:1.5rem;height:min(78vh,760px);align-self:start;overflow:hidden;background:var(--earth)}
+.pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 0)}
+.pane img.in{animation:draw .7s cubic-bezier(.6,0,.1,1) both}
+@keyframes draw{from{clip-path:inset(0 50% 0 50%);transform:scale(1.12)}}
+.pane figcaption{position:absolute;inset:auto 0 0;padding:4rem 1.4rem 1.2rem;background:linear-gradient(transparent,#302223e6);color:var(--milk);font:500 1.7rem/1.2 var(--display);z-index:2}
+.links{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
+
+/* Teigstrecke: Streifen öffnen sich */
+.craft{background:var(--wine);color:var(--milk);padding:clamp(4rem,9vw,8rem) 0 0}
+.craft-head{padding:0 var(--pad) 2.5rem;display:flex;flex-wrap:wrap;gap:1.5rem 4rem;align-items:end;justify-content:space-between}
+.craft-head h2{max-width:13ch}.craft-head p{max-width:40ch}
+.slats{display:flex;height:min(76vh,720px)}
+.slat{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border:0;padding:0;text-align:left;color:var(--milk);background:var(--earth);transition:flex-grow .8s cubic-bezier(.3,.8,.2,1)}
+.slat+.slat{border-left:8px solid var(--moss)}
+.slat[aria-expanded=true]{flex-grow:5}
+.slat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(.7);transition:filter .6s}
+.slat[aria-expanded=true] img{filter:brightness(.88)}
+.slat strong{position:absolute;left:1.4rem;bottom:1.3rem;font:500 clamp(1.4rem,2.2vw,2.1rem)/1.1 var(--display);writing-mode:vertical-rl;transform:rotate(180deg);transition:opacity .3s;text-shadow:0 1px 12px #000}
+.slat[aria-expanded=true] strong{opacity:0}
+.slat span{position:absolute;inset:auto 0 0;padding:6rem 2rem 1.8rem;width:min(40rem,80vw);opacity:0;transition:opacity .3s}
+.slat::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#1d1011e0);z-index:0}
+.slat strong,.slat span{z-index:1}
+.slat span b{display:block;font:500 clamp(1.8rem,3.4vw,3rem)/1.1 var(--display);margin-bottom:.4rem}
+.slat[aria-expanded=true] span{opacity:1;transition-delay:.45s}
+
+/* Lokale */
+.places{background:var(--olive);color:var(--milk);padding:clamp(4rem,9vw,8rem) var(--pad)}
+.places-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:2.5rem}
+.near-msg{min-height:1.6em;margin-top:.6rem;flex-basis:100%}
+.place-tabs{display:grid;grid-template-columns:repeat(3,1fr)}
+.place-tabs button{border:0;background:#443e26;color:var(--milk);padding:1.1rem;font:500 clamp(1.1rem,2.6vw,2rem)/1.2 var(--display)}
+.place-tabs button[aria-selected=true]{background:var(--milk);color:var(--wine)}
+.place{display:grid;grid-template-columns:1.15fr 1fr;background:var(--milk);color:var(--earth)}
+.place figure{position:relative;min-height:520px;overflow:hidden}
+.place figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.place figure img.in{animation:draw .8s cubic-bezier(.6,0,.1,1) both}
+.place .info{padding:clamp(1.4rem,3.5vw,3rem);display:flex;flex-direction:column;gap:1.1rem}
+.place address{font-style:normal}
+.place dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1.2rem}
+.place dt{font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:.6rem}
+.map{position:relative;flex:1;min-height:230px;background:var(--stripe);display:grid;place-items:center;overflow:hidden}
+.map .ask{background:var(--milk);padding:1rem 1.2rem;margin:1rem;text-align:center;max-width:22rem;font-size:1rem}
+.map .ask button{margin-top:.6rem}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* Fragen + Schluss */
+.faq{padding:clamp(4rem,9vw,8rem) var(--pad);display:grid;grid-template-columns:1fr 1.5fr;gap:2rem 5rem}
+.faq details{border-bottom:1.5px solid #b9b897}
+.faq summary{cursor:pointer;padding:1.1rem 0;font-weight:600;font-size:1.25rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.6rem;line-height:1;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 1.3rem;max-width:62ch}
+.end{background:var(--stripe);background-position:50% 0;padding:clamp(4rem,10vw,9rem) var(--pad);display:grid;place-items:center}
+.end>div{background:var(--milk);padding:clamp(2rem,5vw,4.5rem);text-align:center;max-width:46rem}
+.end p{margin:1rem 0 1.8rem;font-size:1.2rem}
+.end .acts{justify-content:center}
+footer.site{background:var(--earth);color:var(--milk);padding:3rem var(--pad) 7rem;display:flex;flex-wrap:wrap;gap:1.5rem 3rem;justify-content:space-between;align-items:center}
+footer.site nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}footer.site nav a{padding:.5rem 0}
+
+/* Feste Leiste */
+.dock{position:fixed;z-index:20;inset:auto 0 0;display:flex;align-items:center;gap:1rem;background:var(--milk);padding:.6rem max(var(--pad),env(safe-area-inset-left)) calc(.6rem + env(safe-area-inset-bottom));box-shadow:0 -6px 30px #30222340;transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility .4s;visibility:hidden}
+.dock.show{transform:none;visibility:visible}
+.dock p{flex:1;min-width:0}.dock b{display:block}
+.dock span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1rem}
+
+@media (max-width:900px){
+  .top{grid-template-columns:1fr auto}.top nav{display:none}
+  .menu{grid-template-columns:minmax(0,1fr)}.pane{display:none}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scrollbar-width:none;position:sticky;top:0;background:var(--milk);z-index:3}
+  .tabs button{white-space:nowrap;min-height:48px}
+  .dish .thumb{display:block;grid-column:1/-1;width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:.8rem}
+  .slats{flex-direction:column;height:760px}.slat{width:100%}.slat+.slat{border-left:0;border-top:8px solid var(--moss)}
+  .slat strong{writing-mode:initial;transform:none;bottom:auto;top:50%;translate:0 -50%}
+  .slat span{padding:4rem 1.4rem 1.3rem;width:100%}
+  .place{grid-template-columns:1fr}.place figure{min-height:270px}
+  .place-tabs button{padding:1rem .3rem;font-size:1.05rem}
+  .faq{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .top .state{display:none}.top{justify-items:center;grid-template-columns:1fr}
+  .stage{padding-inline:.8rem}
+  h1{font-size:clamp(2.7rem,13.2vw,3.6rem)}
+  .sentence{padding:.9rem;font-size:1.15rem;justify-content:flex-start}
+  .sentence .btn{width:100%;margin:.4rem 0 0}
+  .hero>img{height:66%;object-position:50% 0}.hero::after{background:linear-gradient(#14100d80,#14100d26 25%,#14100d66 50%,#14100d 66%)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#karte">Zur Speisekarte</a>
+<header class="hero" id="start">
+  <img src="assets/img/laib-2.webp" alt="Spaghettoni werden im ausgehöhlten Parmesanlaib geschwenkt" fetchpriority="high">
+  <canvas id="curtain" aria-hidden="true"></canvas>
+  <div class="top">
+    <nav aria-label="Hauptmenü"><a href="#karte">Speisekarte</a><a href="#lokale">Lokale</a><a href="#fragen">Fragen</a></nav>
+    <a href="#start"><img src="assets/img/logo.webp" width="768" height="140" alt="Gustaggio, Pizzathek, Pastaria und Bar"></a>
+    <p class="state" data-state></p>
+  </div>
+  <div class="stage">
+    <h1>Hier spricht Genuss perfekt Italienisch</h1>
+    <form class="sentence" id="sentence">
+      <span>Ein Tisch für</span><select name="people" aria-label="Personen"></select>
+      <select name="day" aria-label="Tag"></select>
+      <span>um</span><select name="time" aria-label="Uhrzeit"></select>
+      <span>in</span><select name="loc" aria-label="Lokal"></select>
+      <button class="btn">Tisch reservieren</button>
+    </form>
+  </div>
+</header>
+
+<main>
+<section class="menu" id="karte">
+  <div class="menu-head"><h2>Erst schauen, dann bestellen</h2>
+    <p>Merken Sie sich mit dem Plus, was Sie anlacht. Ihre Auswahl steht bei der Reservierung wieder da.</p></div>
+  <div>
+    <div class="tabs" id="tabs" role="group" aria-label="Kategorie"></div>
+    <div class="filter" id="filter" role="group" aria-label="Filter">
+      <button type="button" data-f="" aria-pressed="true">Alles</button>
+      <button type="button" data-f="o" aria-pressed="false">Ohne Fleisch und Fisch</button>
+      <button type="button" data-f="m" aria-pressed="false">Aus dem Meer</button>
+      <button type="button" data-f="s" aria-pressed="false">Scharf</button>
+    </div>
+    <div id="dishes" aria-live="polite"></div>
+    <p class="links"><a data-pdf="karte" target="_blank" rel="noopener">Ganze Karte mit Getränken (PDF)</a><a data-pdf="wein" target="_blank" rel="noopener">Weinkarte (PDF)</a></p>
+    <p style="margin-top:.8rem;font-size:1rem">Zu Allergenen und Zusatzstoffen gibt Ihnen unser Team gern Auskunft.</p>
+  </div>
+  <figure class="pane" id="pane"><figcaption></figcaption></figure>
+</section>
+
+<section class="craft" aria-labelledby="craft-t">
+  <div class="craft-head"><h2 id="craft-t">Zwei Tage Ruhe, dann ab ins Feuer</h2>
+    <p>Unsere Pizzathek ist einsehbar. Sie können dem Pizzaiolo also zusehen, wie aus Mehl 38 Zentimeter Pizza werden.</p></div>
+  <div class="slats" id="slats">
+    <button class="slat" aria-expanded="true"><img src="assets/img/mehl.webp" alt="" loading="lazy"><strong>Mehl</strong><span><b>Gustaggio-Mehl</b>Damit beginnt jeder Teig. Danach ruht er 48 Stunden.</span></button>
+    <button class="slat" aria-expanded="false"><img src="assets/img/teig.webp" alt="" loading="lazy"><strong>Ziehen</strong><span><b>Von Hand gezogen</b>Dünn und extragroß, 38 Zentimeter im Durchmesser.</span></button>
+    <button class="slat" aria-expanded="false"><img src="assets/img/belegen.webp" alt="" loading="lazy"><strong>Belegen</strong><span><b>San Marzano und Fior di Latte</b>Beste Tomatensauce und Mozzarella, belegt nach Ihrem Wunsch.</span></button>
+    <button class="slat" aria-expanded="false"><img src="assets/img/forno.webp" alt="" loading="lazy"><strong>Backen</strong><span><b>Im Steinofen gebacken</b>Knusprig, und Sie können dabei zusehen.</span></button>
+  </div>
+</section>
+
+<section class="places" id="lokale">
+  <div class="places-head"><h2>Dreimal Gustaggio, einmal in Ihrer Nähe</h2>
+    <button class="btn light" id="near" type="button">Nächstes Lokal finden</button>
+    <p class="near-msg" id="near-msg" role="status"></p></div>
+  <div class="place-tabs" role="tablist" aria-label="Lokale" id="ptabs"></div>
+  <div class="place" id="place" role="tabpanel"></div>
+</section>
+
+<section class="faq" id="fragen">
+  <h2>Gut zu wissen</h2>
+  <div>
+    <details open><summary>Kann ich Essen abholen?</summary><p>Ja. Bestellen Sie telefonisch oder direkt vor Ort und holen Sie Ihr Essen bei uns ab. Getränke gibt es nicht zum Mitnehmen.</p></details>
+    <details><summary>Liefern Sie auch?</summary><p>Nein. Top-Qualität können wir nur im Lokal und bei Abholung garantieren.</p></details>
+    <details><summary>Gibt es vegetarische und vegane Gerichte?</summary><p>Ja. Nutzen Sie in der Speisekarte den Filter „Ohne Fleisch und Fisch“. Bei veganen Wünschen berät Sie unser Team.</p></details>
+    <details><summary>Gibt es Kinderportionen?</summary><p>Ausgewählte Pizza- und Pastagerichte servieren wir auch als kleinere Portion zum reduzierten Preis.</p></details>
+    <details><summary>Woher kommen die Zutaten?</summary><p>Hauptsächlich von Lieferanten aus der Region, in den meisten Fällen frisch.</p></details>
+  </div>
+</section>
+
+<section class="end"><div><h2>Wir decken schon mal ein</h2><p data-sum></p>
+  <div class="acts"><button class="btn" data-book>Tisch reservieren</button><a class="btn line" href="https://www.instagram.com/gustaggio/" target="_blank" rel="noopener">Instagram ansehen</a></div></div></section>
+</main>
+
+<footer class="site"><img src="assets/img/logo.webp" width="768" height="140" alt="Gustaggio" style="width:210px;height:auto" loading="lazy">
+  <nav aria-label="Rechtliches"><a href="https://www.instagram.com/gustaggio/" target="_blank" rel="noopener">Instagram</a><a href="https://gustaggio.de/jobs/">Jobs</a><a href="mailto:info@gustaggio.de">info@gustaggio.de</a><a href="https://gustaggio.de/impressum/">Impressum</a><a href="https://gustaggio.de/datenschutz/">Datenschutz</a></nav></footer>
+
+<div class="dock" id="dock"><p><b data-locname></b><span data-sum></span></p><a class="btn line" data-tel aria-label="Anrufen">Anrufen</a><button class="btn" data-book>Reservieren</button></div>
+
+<script src="assets/core.js"></script>
+<script>
+(function(){
+const {LOC,MENU,PDF,DAYS,state,set,on,$,$$}=G;
+
+/* Texte, die von der Auswahl abhängen */
+$$('[data-state]').forEach(e=>e.textContent=G.openState().text);
+$$('[data-pdf]').forEach(e=>e.href=PDF[e.dataset.pdf]);
+
+/* Reservierung als Satz */
+const f=$('#sentence');
+f.people.innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1} ${i?'Personen':'Person'}</option>`).join('');
+f.day.innerHTML=DAYS.map(d=>`<option value="${d.key}">${d.label}</option>`).join('');
+f.loc.innerHTML=Object.entries(LOC).map(([k,l])=>`<option value="${k}">${l.name}</option>`).join('');
+f.addEventListener('change',()=>set({people:+f.people.value,day:f.day.value,time:f.time.value,loc:f.loc.value}));
+f.addEventListener('submit',e=>{e.preventDefault();G.book()});
+
+/* Karte */
+let cat='pizza',flt='';
+const pane=$('#pane');
+function show(img,name){
+  if(!img||pane.dataset.i===img)return; pane.dataset.i=img;
+  const i=new Image();i.alt=name;i.className='in';i.src=`assets/img/${img}.webp`;
+  const old=$$('img',pane);pane.prepend(i);pane.insertBefore(i,$('figcaption',pane));
+  $('figcaption',pane).textContent=name;setTimeout(()=>old.forEach(o=>o.remove()),750);
+}
+$('#tabs').innerHTML=MENU.map(c=>`<button type="button" data-c="${c.id}">${c.name}</button>`).join('');
+function render(){
+  $$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',!flt&&b.dataset.c===cat));
+  $$('#filter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===flt));
+  const list=(flt?MENU.flatMap(c=>c.items):MENU.find(c=>c.id===cat).items).filter(d=>!flt||d.tags.includes(flt));
+  $('#dishes').innerHTML=list.map(d=>`<article class="dish" data-img="${d.img||''}" data-n="${d.name}">
+    ${d.img?`<img class="thumb" loading="lazy" src="assets/img/${d.img}.webp" alt="${d.name}">`:''}
+    <div><h3>${d.name}</h3><p>${d.desc}</p></div><span class="price">${G.euro(d.price)}</span>
+    <button type="button" aria-pressed="${state.dishes.includes(d.name)}" aria-label="${d.name} vormerken">+</button></article>`).join('');
+  const p=list.find(d=>d.img); if(p)show(p.img,p.name);
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;flt='';render()}});
+$('#filter').addEventListener('click',e=>{const b=e.target.closest('button');if(b){flt=b.dataset.f;render()}});
+$('#dishes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',G.toggleDish(b.closest('.dish').dataset.n))});
+['pointerover','focusin'].forEach(t=>$('#dishes').addEventListener(t,e=>{const d=e.target.closest('.dish');if(d&&d.dataset.img)show(d.dataset.img,d.dataset.n)}));
+render();
+
+/* Teigstrecke */
+$('#slats').addEventListener('click',e=>{const s=e.target.closest('.slat');if(s)$$('.slat').forEach(x=>x.setAttribute('aria-expanded',x===s))});
+if(matchMedia('(hover:hover) and (min-width:901px)').matches)$$('.slat').forEach(s=>s.addEventListener('pointerenter',()=>s.click()));
+
+/* Lokale */
+$('#ptabs').innerHTML=Object.entries(LOC).map(([k,l])=>`<button role="tab" type="button" data-l="${k}" aria-controls="place">${l.name}</button>`).join('');
+$('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set({loc:b.dataset.l})});
+$('#ptabs').addEventListener('keydown',e=>{const k=Object.keys(LOC),i=k.indexOf(state.loc),n={ArrowRight:1,ArrowLeft:-1}[e.key];if(n){set({loc:k[(i+n+3)%3]});$(`#ptabs [data-l=${state.loc}]`).focus()}});
+let shown='';
+function place(){
+  $$('#ptabs button').forEach(b=>{const s=b.dataset.l===state.loc;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1});
+  if(shown===state.loc)return;shown=state.loc;const L=LOC[shown];
+  $('#place').innerHTML=`<figure><img class="in" src="assets/img/${L.img}.webp" alt="Gastraum Gustaggio ${L.name}" loading="lazy"></figure>
+  <div class="info"><address><h3>${L.street}, ${L.city}</h3>${L.hint}</address>
+  <dl><dt>So bis Do</dt><dd>11:30 bis 23:00 Uhr, Küche bis 22:00</dd><dt>Fr und Sa</dt><dd>11:30 bis 23:30 Uhr, Küche bis 22:30</dd></dl>
+  <div class="acts"><button class="btn" data-book="${shown}">Tisch reservieren</button><a class="btn line" href="${G.telHref(L.tel)}">${L.tel}</a><a class="btn line" href="${G.routeHref(L)}" target="_blank" rel="noopener">Route planen</a></div>
+  <div class="map"><div class="ask">Die Karte kommt von Google Maps. Beim Laden werden Daten an Google übertragen.<br><button class="btn" type="button">Karte laden</button></div></div></div>`;
+  const m=$('#place .map');$('button',m).onclick=()=>G.loadMap(m,shown);
+}
+$('#near').onclick=async()=>{const m=$('#near-msg');m.textContent='Standort wird ermittelt …';
+  try{const n=await G.nearest();set({loc:n.id});m.textContent=`${LOC[n.id].name} ist am nächsten, etwa ${Math.max(1,Math.round(n.km))} km Luftlinie.`}
+  catch{m.textContent='Ihr Standort ist nicht freigegeben. Wählen Sie unten einfach Ihr Lokal.'}};
+
+on(s=>{
+  const L=LOC[s.loc];
+  f.people.value=s.people;f.day.value=s.day;f.loc.value=s.loc;
+  f.time.innerHTML=G.times(G.dayObj().d).map(t=>`<option>${t}</option>`).join('');f.time.value=s.time;
+  $$('[data-sum]').forEach(e=>e.textContent=G.summary()+(e.closest('.end')?' in '+L.name:'')+(s.dishes.length?`, ${s.dishes.length} vorgemerkt`:''));
+  $$('[data-locname]').forEach(e=>e.textContent=L.name);
+  $$('[data-tel]').forEach(e=>e.href=G.telHref(L.tel));
+  place();
+});
+new IntersectionObserver(([e])=>$('#dock').classList.toggle('show',!e.isIntersecting),{threshold:.12}).observe($('.hero'));
+
+/* Vorhang: Stoff aus dem Streifenmuster der Speisekarte, per WebGL gefaltet */
+(function(){
+  const c=$('#curtain'),gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});if(!gl)return;
+  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs=`precision highp float;uniform vec2 r;uniform float t,o,rep;uniform vec3 m;
+  vec3 stripe(float x){float p=fract(x)*254.;vec3 ol=vec3(.329,.302,.188),mo=vec3(.561,.549,.271),wi=vec3(.341,.086,.082);
+    if(p<6.||(p>11.&&p<19.)||(p>73.&&p<81.)||(p>86.&&p<94.))return wi;if(p>28.&&p<64.)return mo;return ol;}
+  void main(){
+    vec2 u=gl_FragCoord.xy/r;float y=1.-u.y;float s=u.x<.5?u.x:1.-u.x;
+    float wide=clamp(r.x/r.y/1.6,.42,1.);
+    float tie=mix(.31,.075,smoothstep(0.,.62,y));tie=mix(tie,.125,smoothstep(.64,1.,y))*wide;
+    float sway=sin(y*5.+t*.9+(u.x<.5?0.:1.7))*.006*(.3+y);
+    float d=distance(vec2(u.x*r.x/r.y,u.y),vec2(m.x*r.x/r.y,m.y));
+    float puff=m.z*.03*exp(-d*d*14.)*sin(d*26.-t*5.);
+    float lag=clamp(o*1.35-(1.-y)*.35*(1.-o),0.,1.);
+    float e=mix(.503,tie,lag)+sway*lag+puff;
+    if(s>e){float sh=exp(-(s-e)*26.)*.5*lag;gl_FragColor=vec4(0.,0.,0.,sh);return;}
+    float k=s/e;float fold=k*rep*6.2831*1.5+sin(y*3.+t*.5)*.25*lag;
+    float tex=k*rep+sin(fold)*.045*lag+puff*2.;
+    float depth=mix(.16,.52,lag);float li=1.-depth*(.5+.5*sin(fold+.8));
+    li*=1.+.22*pow(max(0.,sin(fold-.6)),6.);
+    li*=mix(1.,.72+.28*smoothstep(0.,.05,abs(y-.63)),lag);li*=mix(.92,.62+.38*k,.6);
+    vec3 col=stripe(tex)*li*1.08;gl_FragColor=vec4(col,1.);}`;
+  const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
+  let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr)}catch(e){console.warn(e);return}
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  const U=n=>gl.getUniformLocation(pr,n),ur=U('r'),ut=U('t'),uo=U('o'),um=U('m'),urep=U('rep');
+  let mx=.5,my=.5,mz=0,vis=true,run=false,t0=null;
+  function size(){const d=Math.min(devicePixelRatio||1,1.5);c.width=c.clientWidth*d;c.height=c.clientHeight*d;gl.viewport(0,0,c.width,c.height);if(G.reduced)draw(4000)}
+  function draw(ms){const x=Math.min(1,Math.max(0,(ms-350)/2300)),o=G.reduced?1:x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+    gl.uniform2f(ur,c.width,c.height);gl.uniform1f(ut,G.reduced?0:ms/1000);gl.uniform1f(uo,o);gl.uniform3f(um,mx,my,mz);gl.uniform1f(urep,Math.max(1.6,c.clientWidth/2/254));
+    gl.drawArrays(gl.TRIANGLES,0,3)}
+  function loop(n){if(!vis){run=false;return}t0??=n;mz*=.965;draw(n-t0);requestAnimationFrame(loop)}
+  function start(){if(!run&&!G.reduced){run=true;requestAnimationFrame(loop)}}
+  addEventListener('resize',size);size();
+  $('.hero').addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();mx=(e.clientX-b.left)/b.width;my=1-(e.clientY-b.top)/b.height;mz=Math.min(1,mz+.12)});
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)start()}).observe(c);start();
+})();
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"Restaurant","name":"Gustaggio Leonberg","servesCuisine":"Italienisch","telephone":"+4971529064334","address":{"@type":"PostalAddress","streetAddress":"Eltinger Str. 56","postalCode":"71229","addressLocality":"Leonberg","addressCountry":"DE"},"acceptsReservations":"https://app.visito.me/r/gustaggio-leo","openingHours":["Su-Th 11:30-23:00","Fr-Sa 11:30-23:30"]},
+{"@type":"Restaurant","name":"Gustaggio Sindelfingen","servesCuisine":"Italienisch","telephone":"+4970317641910","address":{"@type":"PostalAddress","streetAddress":"Mercedes Str. 3","postalCode":"71063","addressLocality":"Sindelfingen","addressCountry":"DE"},"acceptsReservations":"https://app.visito.me/r/gustaggio-sifi","openingHours":["Su-Th 11:30-23:00","Fr-Sa 11:30-23:30"]},
+{"@type":"Restaurant","name":"Gustaggio Herrenberg","servesCuisine":"Italienisch","telephone":"+4970329598532","address":{"@type":"PostalAddress","streetAddress":"Bahnhof Str. 2/1","postalCode":"71083","addressLocality":"Herrenberg","addressCountry":"DE"},"acceptsReservations":"https://app.visito.me/r/at/1371","openingHours":["Su-Th 11:30-23:00","Fr-Sa 11:30-23:30"]}]}</script>
+</body>
+</html>

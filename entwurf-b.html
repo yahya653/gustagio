@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gustaggio: Worauf haben Sie heute Appetit?</title>
+<meta name="description" content="Gericht aussuchen, Lokal wählen, Tisch reservieren: Gustaggio in Leonberg, Sindelfingen und Herrenberg.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e1916">
+<link rel="icon" href="assets/img/g.webp">
+<link rel="preload" as="image" href="assets/img/pizza-parma.webp">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/core.css">
+<style>
+:root{
+  --night:#1e1916;--wood:#33291f;--copper:#d9a27e;--shine:#f6dfcd;--basil:#7f9a55;--tomato:#c23a22;
+  --display:'Poiret One','Century Gothic',sans-serif;--text:'Jost','Century Gothic',sans-serif;
+  --pad:clamp(1.25rem,5vw,5.5rem);
+  --sheet:#2a221c;--sheet-ink:var(--shine);--sheet-back:rgba(12,9,7,.75);--sheet-r:28px;--sheet-h:400 2.1rem/1.1 var(--display);
+}
+body{background:var(--night);color:var(--shine);font:400 1.15rem/1.55 var(--text)}
+h2{font:400 clamp(2.6rem,6vw,5.2rem)/1.02 var(--display);letter-spacing:-.01em;text-wrap:balance}
+a{color:inherit;text-underline-offset:.22em}
+:focus-visible{outline:3px solid var(--copper);outline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:.7rem 1.9rem;border:0;border-radius:99px;background:var(--copper);color:#1e1310;font-weight:500;font-size:1.15rem;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:var(--shine)}.btn:active{transform:scale(.97)}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px var(--copper)}.btn.line:hover{background:#d9a27e26}
+main{position:relative;overflow:clip}
+main>section{position:relative;z-index:1}
+
+/* Die dreifache Linie aus dem Logo läuft durch die ganze Seite */
+#linea{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;fill:none;stroke-linecap:butt;stroke-linejoin:round}
+
+/* Drehteller */
+header.top{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:2rem;padding:1.6rem var(--pad)}
+header.top img{width:clamp(160px,17vw,240px)}
+header.top nav{margin-left:auto;display:flex;gap:1.8rem}header.top nav a{text-decoration:none;padding:.6rem 0}header.top nav a:hover{text-decoration:underline}header.top nav a.btn{padding:.4rem 1.4rem;min-height:48px;text-decoration:none}
+.table{height:100svh;min-height:680px;overflow:hidden;touch-action:pan-y;user-select:none}
+.say h1{font:400 clamp(1.3rem,2vw,1.8rem)/1.3 var(--text);color:var(--copper);margin-bottom:1rem}
+.say{position:absolute;left:var(--pad);top:54%;transform:translateY(-50%);width:min(42vw,40rem);z-index:3}
+.say h2{font-size:clamp(3rem,6.4vw,6.6rem);line-height:.96;hyphens:manual}
+.swap{min-height:calc(clamp(3rem,6.4vw,6.6rem)*1.92 + 7.6rem)}.say p{margin:1.1rem 0 1.5rem;max-width:36ch}
+.say p b{color:var(--copper);font-weight:500;white-space:nowrap}
+.say .go{display:flex;flex-wrap:wrap;gap:.8rem}
+.swap>*{animation:swap .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes swap{from{opacity:0;transform:translateX(-26px)}}
+.disc{position:absolute;--d:min(152vh,104vw);width:var(--d);height:var(--d);left:calc(100% - var(--d)*.53);top:50%;margin-top:calc(var(--d)/-2);cursor:grab;border-radius:50%}
+.disc:active{cursor:grabbing}
+.disc svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--copper)}
+.plate{position:absolute;left:50%;top:50%;width:calc(var(--d)*.4);aspect-ratio:1;margin:calc(var(--d)*-.2);border:0;padding:0;border-radius:50%;overflow:hidden;background:var(--wood);box-shadow:0 30px 60px #0009;will-change:transform}
+.plate img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.turn{position:absolute;right:var(--pad);bottom:1.8rem;z-index:4;display:flex;gap:.6rem}
+.turn button{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--copper);background:#1e1916cc;font-size:1.3rem}
+.turn button:hover{background:var(--copper);color:#1e1310}
+
+/* Teig */
+.dough{padding:clamp(6rem,14vw,12rem) var(--pad);display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(4rem,9vw,8rem) 1.5rem}
+.step{display:contents}
+.step figure{grid-column:1/6;border-radius:300px;overflow:hidden;aspect-ratio:3/4;background:var(--wood)}
+.step div{grid-column:7/13;align-self:center;background:var(--night);padding:1.5rem 0 1.5rem 1.5rem}
+.step:nth-child(even) figure{grid-column:8/13;order:0}
+.step:nth-child(even) div{grid-column:1/7;grid-row:2;padding:1.5rem 1.5rem 1.5rem 0}
+.step:nth-child(even) figure{grid-row:2}
+.step img{width:100%;height:100%;object-fit:cover}
+.step p{max-width:38ch;margin-top:1.4rem;font-size:1.25rem}
+
+/* Karte */
+.menu{padding:clamp(4rem,8vw,7rem) var(--pad);background:var(--shine);color:#2a1a14}
+.menu .head{display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:space-between;align-items:end;margin-bottom:2rem}
+.menu details{border-top:1.5px solid #c79a7b}
+.menu details:last-of-type{border-bottom:1.5px solid #c79a7b}
+.menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0;font:400 clamp(1.8rem,4vw,3.3rem)/1.15 var(--display)}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary small{font:400 1.05rem/1.3 var(--text);text-align:right;color:#6d4a38}
+.menu summary:hover{color:#8a2614}
+.menu ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));gap:.4rem 3rem;padding:.6rem 0 2.4rem}
+.menu li button{width:100%;text-align:left;background:none;border:0;border-radius:14px;padding:.8rem 1rem;margin:0 -1rem;display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem}
+.menu li button:hover{background:#efcdb5}
+.menu li button[aria-pressed=true]{background:#8a2614;color:#fff}
+.menu li b{font-weight:500;font-size:1.2rem}.menu li span{grid-column:1/-1;font-size:1.02rem;line-height:1.4}
+.menu .links{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin-top:1.6rem}
+
+/* Linie mit drei Haltestellen */
+.stops{padding:clamp(5rem,11vw,9rem) var(--pad)}
+.stops .grid{display:grid;grid-template-columns:minmax(260px,.8fr) 1.5fr;gap:clamp(1.5rem,5vw,5rem);margin-top:2.5rem}
+.net{position:relative;min-height:560px;background:var(--night)}
+.net svg{position:absolute;inset:0;width:100%;height:100%;fill:none;overflow:visible}
+.net button{position:absolute;transform:translate(-28px,-50%);display:flex;align-items:center;gap:1rem;background:none;border:0;min-height:56px;padding:0;font:400 clamp(1.5rem,2.4vw,2.2rem)/1.1 var(--display);text-align:left}
+.net button i{width:56px;height:56px;flex:none;border-radius:50%;border:2px solid var(--copper);background:var(--night);box-shadow:inset 0 0 0 5px var(--night),inset 0 0 0 7px var(--copper);transition:background .3s,transform .3s}
+.net button[aria-pressed=true] i{background:var(--copper);transform:scale(1.18)}
+.net button small{display:block;font:400 1rem/1.3 var(--text);color:#d8bfae}
+.net button b{font-weight:400}
+.spot{position:relative;border-radius:28px;overflow:hidden;min-height:560px;background:var(--wood);display:flex;align-items:flex-end}
+.spot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:iris .9s cubic-bezier(.5,0,.1,1) both}
+@keyframes iris{from{clip-path:circle(0 at 0 50%)}to{clip-path:circle(150% at 0 50%)}}
+.spot iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+.spot .card{position:relative;z-index:3;width:100%;padding:7rem 1.8rem 1.6rem;background:linear-gradient(transparent,#1e1916f2 45%)}
+.spot.map .card{padding-top:1.3rem;background:#1e1916f2}
+.spot .card p{margin-bottom:1rem}
+.acts{display:flex;flex-wrap:wrap;gap:.6rem}
+.acts .btn{min-height:50px;padding:.5rem 1.3rem;font-size:1.05rem}
+.near{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center}
+
+/* Drei Griffe zum Tisch */
+.book{padding:clamp(4rem,9vw,8rem) var(--pad) clamp(6rem,12vw,10rem)}
+.panel{background:#2a221c;border:2px solid var(--copper);outline:2px solid var(--copper);outline-offset:5px;box-shadow:0 0 0 14px var(--night),0 0 0 16px var(--copper);border-radius:36px;padding:clamp(1.4rem,4.5vw,4rem);max-width:68rem;margin:1rem auto 0}
+.panel h2{margin-bottom:2rem}
+fieldset{border:0;margin:0 0 1.8rem;padding:0;min-width:0}
+legend{padding:0;margin-bottom:.7rem;font-size:1.2rem;color:var(--copper)}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding:4px 4px 10px;margin:-4px;scrollbar-width:thin;scrollbar-color:var(--copper) transparent}
+.chips label{position:relative;flex:none;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:grid;place-items:center;min-height:52px;min-width:56px;padding:.4rem 1.15rem;border:1.5px solid #8d6a54;border-radius:99px;text-align:center;line-height:1.2;transition:background .2s,color .2s}
+.chips input:hover+span{border-color:var(--shine)}
+.chips input:checked+span{background:var(--copper);border-color:var(--copper);color:#1e1310;font-weight:500}
+.chips input:focus-visible+span{outline:3px solid var(--shine);outline-offset:2px}
+.go2{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;border-top:1.5px solid #6e5240;padding-top:1.6rem}
+.go2 p{flex:1 1 16rem}
+footer.site{position:relative;z-index:1;padding:3rem var(--pad) 7.5rem;background:#15110e;display:flex;flex-wrap:wrap;gap:1.4rem 3rem;align-items:center;justify-content:space-between}
+footer.site nav{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem}footer.site nav a{padding:.5rem 0}
+.dock{position:fixed;z-index:20;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translate(-50%,160%);visibility:hidden;display:flex;align-items:center;gap:.5rem;background:#2a221cf5;border:1.5px solid var(--copper);border-radius:99px;padding:.4rem .4rem .4rem 1.6rem;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s;white-space:nowrap}
+.dock.show{transform:translate(-50%,0);visibility:visible}
+.dock span{margin-right:.8rem}.dock .btn{min-height:50px;padding:.4rem 1.4rem}
+
+@media (max-width:860px){
+  header.top nav{display:none}header.top{background:linear-gradient(var(--night) 55%,transparent);padding-bottom:2.4rem}
+  .table{height:auto;min-height:0;height:max(100svh,760px)}
+  .say h1{font-size:1.15rem;margin-bottom:.4rem}
+  .disc{--d:min(185vw,46rem);left:50%;margin-left:calc(var(--d)/-2);top:calc(17rem - var(--d)*.326)}
+  .say{width:auto;right:var(--pad);top:auto;transform:none;bottom:1.6rem}
+  .say h2{font-size:clamp(2.6rem,12vw,4rem)}
+  .swap{min-height:calc(clamp(2.6rem,12vw,4rem)*1.92 + 6.6rem)}.say p{margin:.7rem 0 1rem}.say .btn{flex:1 1 auto;padding-inline:1rem}
+  .turn{left:var(--pad);right:var(--pad);justify-content:space-between;bottom:auto;top:23.5rem;pointer-events:none}.turn button{pointer-events:auto}.turn button{width:48px;height:48px}
+  .dough{display:block;padding-block:5rem}.step{display:block;margin-bottom:3.5rem}
+  .step figure{width:74%;border-radius:200px}.step:nth-child(even) figure{margin-left:auto}
+  .step div{position:relative;padding:1.2rem 0!important}
+  .stops .grid{grid-template-columns:1fr}.net{min-height:430px;width:68%}.net button{white-space:nowrap}.spot{min-height:520px}
+  .menu summary small{display:none}
+  .panel{border-radius:26px;margin-inline:-.1rem}
+  .dock{padding-left:1.2rem}.dock span{font-size:1rem;margin-right:.3rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#karte">Zur Speisekarte</a>
+<header class="top"><a href="#start"><img src="assets/img/logo.webp" width="768" height="140" alt="Gustaggio, Pizzathek, Pastaria und Bar"></a>
+  <nav aria-label="Hauptmenü"><a href="#karte">Speisekarte</a><a href="#lokale">Lokale</a><a class="btn" href="#tisch">Tisch reservieren</a></nav></header>
+<main>
+<svg id="linea" aria-hidden="true"></svg>
+
+<section class="table" id="start" aria-roledescription="Karussell" aria-label="Gerichte zum Durchdrehen">
+  <div class="disc" id="disc"><svg viewBox="0 0 1000 1000" aria-hidden="true"><g stroke-width="2"><circle cx="500" cy="500" r="318"/><circle cx="500" cy="500" r="326"/><circle cx="500" cy="500" r="334"/><circle cx="500" cy="500" r="90"/><circle cx="500" cy="500" r="98"/><circle cx="500" cy="500" r="106"/></g></svg></div>
+  <div class="say"><h1>Worauf haben Sie heute Appetit?</h1><div class="swap" id="say" aria-live="polite"></div>
+    <div class="go"><button class="btn" id="want">Darauf einen Tisch</button><a class="btn line" href="#karte">Ganze Karte</a></div></div>
+  <div class="turn"><button type="button" data-t="-1" aria-label="Vorheriges Gericht">‹</button><button type="button" data-t="1" aria-label="Nächstes Gericht">›</button></div>
+</section>
+
+<section class="dough">
+  <div class="step"><figure data-line="r"><img src="assets/img/teigwurf.webp" alt="Pizzaiolo wirft einen Teigfladen in die Luft" loading="lazy"></figure>
+    <div><h2>48 Stunden macht der Teig gar nichts</h2><p>Er ruht. Danach ziehen wir ihn von Hand auf 38 Zentimeter, belegen ihn mit San-Marzano-Tomaten und Fior di Latte und backen ihn im Steinofen.</p></div></div>
+  <div class="step"><figure data-line="l"><img src="assets/img/pastaria.webp" alt="Pastaria mit getrockneten Peperoncini und Maiskolben" loading="lazy"></figure>
+    <div><h2>Die Pasta entsteht jeden Tag neu</h2><p>Aus Hartweizengrieß und Ei, in unserer Pastaria. Am liebsten schwenken wir sie direkt im Parmesanlaib.</p></div></div>
+</section>
+
+<section class="menu" id="karte">
+  <div class="head"><h2>Die ganze Karte</h2><p>Tippen Sie auf Gerichte, um sie für Ihren Besuch vorzumerken.</p></div>
+  <div id="cats"></div>
+  <p class="links"><a data-pdf="karte" target="_blank" rel="noopener">Karte mit Getränken (PDF)</a><a data-pdf="wein" target="_blank" rel="noopener">Weinkarte (PDF)</a><span>Zu Allergenen berät Sie unser Team.</span></p>
+</section>
+
+<section class="stops" id="lokale">
+  <h2>Drei Halte, ein Geschmack</h2>
+  <div class="near"><button class="btn line" id="near" type="button">Nächstes Lokal finden</button><p id="near-msg" role="status"></p></div>
+  <div class="grid">
+    <div class="net" id="net"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    <div class="spot" id="spot"></div>
+  </div>
+</section>
+
+<section class="book" id="tisch">
+  <form class="panel" id="form">
+    <h2>In drei Griffen zum Tisch</h2>
+    <fieldset><legend>Wo?</legend><div class="chips" id="c-loc"></div></fieldset>
+    <fieldset><legend>Wie viele?</legend><div class="chips scroll" id="c-people"></div></fieldset>
+    <fieldset><legend>Wann?</legend><div class="chips scroll" id="c-day" style="margin-bottom:.4rem"></div><div class="chips scroll" id="c-time"></div></fieldset>
+    <div class="go2"><p id="sum" aria-live="polite"></p><a class="btn line" data-tel></a><button class="btn">Tisch reservieren</button></div>
+  </form>
+</section>
+</main>
+<footer class="site"><img src="assets/img/logo.webp" width="768" height="140" alt="Gustaggio" style="width:210px" loading="lazy">
+  <nav aria-label="Rechtliches"><a href="https://www.instagram.com/gustaggio/" target="_blank" rel="noopener">Instagram</a><a href="https://gustaggio.de/jobs/">Jobs</a><a href="mailto:info@gustaggio.de">info@gustaggio.de</a><a href="https://gustaggio.de/impressum/">Impressum</a><a href="https://gustaggio.de/datenschutz/">Datenschutz</a></nav></footer>
+<div class="dock" id="dock"><span id="dock-t"></span><button class="btn" data-book>Reservieren</button></div>
+
+<script src="assets/core.js"></script>
+<script>
+(function(){
+const {LOC,MENU,PDF,DAYS,state,set,on,$,$$}=G;
+$$('[data-pdf]').forEach(e=>e.href=PDF[e.dataset.pdf]);
+
+/* Drehteller: ziehen, wischen, Pfeiltasten */
+const dishes=['Parma','Pescatore','Antipasto della Casa','La Campagnola','Margherita','Vitello Tonnato','Dolce Rosso','Spaghettoni nel Parmigiano'].map(n=>MENU.flatMap(c=>c.items).find(d=>d.name===n));
+const N=dishes.length,step=360/N,disc=$('#disc'),mobile=matchMedia('(max-width:860px)');
+const plates=dishes.map((d,i)=>{const b=document.createElement('button');b.type='button';b.className='plate';b.setAttribute('aria-label',d.name);b.innerHTML=`<img src="assets/img/${d.img}.webp" alt="" draggable="false" ${i>2&&i<N-1?'loading="lazy"':''}>`;b.tabIndex=-1;b.onclick=()=>{if(!moved)go(i)};disc.append(b);return b});
+let rot=G.reduced?0:-150,target=0,cur=-1,drag=null,moved=false,raf=0,last=0;
+function paint(){
+  const base=mobile.matches?90:180,R=disc.clientWidth*.326;
+  plates.forEach((p,i)=>{
+    let a=i*step+rot;let off=((a%360)+540)%360-180;const near=Math.max(0,1-Math.abs(off)/step);
+    const t=(base+off)*Math.PI/180,s=.56+.44*near*near*(3-2*near);
+    p.style.transform=`translate(${Math.cos(t)*R}px,${Math.sin(t)*R}px) rotate(${off*.8}deg) scale(${s})`;p.style.zIndex=near>.5?3:1;
+    p.style.filter=`brightness(${.55+.45*near})`;
+  });
+  const i=((Math.round(-rot/step)%N)+N)%N;if(i!==cur&&(drag||Math.abs(target-rot)<step))say(i);
+}
+function say(i){cur=i;const d=dishes[i];$('#say').innerHTML=`<h2>${d.cat==='Pizza'?'Pizza ':''}${d.name}</h2><p>${d.desc.split('. Große')[0].split('. Mit schw')[0]}. <b>${G.euro(d.price)}</b></p>`}
+function tick(ms){raf=0;const dt=Math.min(.1,(ms-(last||ms-16))/1000);last=ms;const d=target-rot;if(!drag){rot=Math.abs(d)<.05||G.reduced?target:rot+d*(1-Math.exp(-dt*5.5))}paint();if(drag||rot!==target)run();else last=0}
+function run(){if(!raf)raf=requestAnimationFrame(tick)}
+function go(i){const now=Math.round(-target/step);let k=((i-now)%N+N)%N;if(k>N/2)k-=N;target=-(now+k)*step;run()}
+const turn=k=>{target=Math.round(target/step)*step-k*step;run()};
+$$('.turn button').forEach(b=>b.onclick=()=>turn(+b.dataset.t));
+const ang=e=>{const b=disc.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)*180/Math.PI};
+disc.addEventListener('pointerdown',e=>{if(e.button)return;moved=false;drag={a:ang(e),x:e.clientX,y:e.clientY,v:0}});
+addEventListener('pointermove',e=>{if(!drag)return;let d=ang(e)-drag.a;if(d>180)d-=360;if(d<-180)d+=360;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)moved=true;if(!moved)return;drag.a+=d;drag.v=d;rot+=d;run()});
+const end=()=>{if(!drag)return;const v=drag.v;drag=null;if(moved){target=Math.round((rot+v*7)/step)*step;run()}};
+addEventListener('pointerup',end);addEventListener('pointercancel',end);
+$('.table').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k)turn(k)});
+addEventListener('resize',paint);say(0);paint();run();
+$('#want').onclick=()=>{const n=dishes[cur].name;if(!state.dishes.includes(n))G.toggleDish(n);$('#tisch').scrollIntoView()};
+
+/* Karte */
+$('#cats').innerHTML=MENU.map((c,i)=>`<details name="karte" ${c.id==='parmigiano'?'open':''}><summary>${c.name}<small>${c.note}</small></summary><ul>${c.items.map(d=>`<li><button type="button" aria-pressed="false" data-n="${d.name}"><b>${d.name}</b><b>${G.euro(d.price)}</b><span>${d.desc}</span></button></li>`).join('')}</ul></details>`).join('');
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)G.toggleDish(b.dataset.n)});
+$('#cats').addEventListener('toggle',()=>line(),true);
+
+/* Linienplan: Lage der Orte nach echten Koordinaten */
+const pos={leonberg:[62,10],sindelfingen:[57,47],herrenberg:[14,90]};
+const p=`M62 10 L62 24 Q62 30 59.5 34 L57 40 L57 52 Q57 58 50 63 L20 80 Q14 84 14 90`;
+$('#net svg').innerHTML=[[16,'var(--copper)'],[12,'var(--night)'],[2,'var(--copper)']].map(([w,c])=>`<path d="${p}" stroke="${c}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`).join('');
+$('#net').insertAdjacentHTML('beforeend',Object.entries(LOC).map(([k,l])=>`<button type="button" data-l="${k}" style="left:${pos[k][0]}%;top:${pos[k][1]}%"><i></i><span><b>${l.name}</b><small>${l.street}</small></span></button>`).join(''));
+$('#net').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set({loc:b.dataset.l})});
+let shown='';
+function spot(){
+  $$('#net button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===state.loc));
+  if(shown===state.loc)return;shown=state.loc;const L=LOC[shown],s=$('#spot');s.classList.remove('map');
+  s.innerHTML=`<img src="assets/img/${L.img}.webp" alt="Gastraum Gustaggio ${L.name}"><div class="card"><p>${L.street}, ${L.city}<br>${L.hint}<br>So bis Do 11:30 bis 23:00, Fr und Sa bis 23:30 Uhr</p>
+  <div class="acts"><button class="btn" data-book="${shown}">Tisch reservieren</button><a class="btn line" href="${G.telHref(L.tel)}">${L.tel}</a><a class="btn line" href="${G.routeHref(L)}" target="_blank" rel="noopener">Route planen</a><button class="btn line" type="button" data-map title="Lädt Google Maps und überträgt dabei Daten an Google">Google-Karte laden</button></div></div>`;
+  $('[data-map]',s).onclick=e=>{e.target.remove();const h=document.createElement('div');s.prepend(h);G.loadMap(h,shown);s.classList.add('map')};
+}
+$('#near').onclick=async()=>{const m=$('#near-msg');m.textContent='Standort wird ermittelt …';
+  try{const n=await G.nearest();set({loc:n.id});m.textContent=`${LOC[n.id].name} ist am nächsten, etwa ${Math.max(1,Math.round(n.km))} km Luftlinie.`}
+  catch{m.textContent='Ihr Standort ist nicht freigegeben. Tippen Sie einfach auf einen Halt.'}};
+
+/* Reservierung */
+const chip=(n,v,l,c)=>`<label><input type="radio" name="${n}" value="${v}" ${c?'checked':''}><span>${l}</span></label>`;
+$('#c-loc').innerHTML=Object.entries(LOC).map(([k,l])=>chip('loc',k,l.name)).join('');
+$('#c-people').innerHTML=Array.from({length:12},(_,i)=>chip('people',i+1,i+1)).join('');
+$('#c-day').innerHTML=DAYS.map(d=>chip('day',d.key,`${d.wd}<br>${d.dm}`)).join('');
+const form=$('#form');
+form.addEventListener('change',e=>{const {name,value}=e.target;set({[name]:name==='people'?+value:value})});
+form.addEventListener('submit',e=>{e.preventDefault();G.book()});
+let tday='',first=true;
+on(s=>{
+  const L=LOC[s.loc];
+  if(tday!==s.day){tday=s.day;$('#c-time').innerHTML=G.times(G.dayObj().d).map(t=>chip('time',t,t)).join('')}
+  for(const k of ['loc','people','day','time']){const i=$$(`[name=${k}]`,form).find(x=>x.value===String(s[k]));if(i&&!i.checked||first&&i){i.checked=true;const row=i.closest('.scroll'),l=i.parentElement;if(row)row.scrollLeft=l.offsetLeft-row.offsetLeft-row.clientWidth/2+l.offsetWidth/2}}first=false;
+  $('#sum').innerHTML=`${G.summary()} in ${L.name}${s.dishes.length?'<br>Vorgemerkt: '+s.dishes.join(', '):''}`;
+  $('#dock-t').textContent=s.dishes.length?`${L.name}, ${s.dishes.length} vorgemerkt`:`${L.name}, ${s.time} Uhr`;
+  $$('[data-tel]').forEach(e=>{e.href=G.telHref(L.tel);e.textContent=L.tel});
+  $$('#cats button').forEach(b=>b.setAttribute('aria-pressed',s.dishes.includes(b.dataset.n)));
+  spot();
+});
+const hide=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?hide.add(e.target):hide.delete(e.target));$('#dock').classList.toggle('show',!hide.size)},{threshold:.1});
+io.observe($('.table'));io.observe($('.book'));
+
+/* La linea: ein Pfad, drei Striche, wächst mit dem Scrollen */
+const svg=$('#linea'),main=$('main');let paths=[],len=0,y0=0,y1=1;
+function line(){
+  const M=main.getBoundingClientRect(),W=M.width,H=main.scrollHeight,rel=e=>{const b=e.getBoundingClientRect();return{l:b.left-M.left,r:b.right-M.left,t:b.top-M.top,b:b.bottom-M.top}};
+  const f=$$('.dough figure').map(rel),dough=rel($('.dough')),menu=rel($('.menu')),book=rel($('.panel')),st=rel($('.stops'));
+  const c=Math.min(120,W*.12),x0=mobile.matches?W*.86:W*.62,x1=f[0].l+(f[0].r-f[0].l)/2,x2=f[1].l+(f[1].r-f[1].l)/2,xe=W-Math.max(18,W*.035);
+  const bend=(x,y,X,Y)=>{const s=Math.sign(X-x)||1,q=Math.min(c,Math.abs(X-x)/2,Math.abs(Y-y)/2),m=(y+Y)/2;return `L${x} ${m-q}Q${x} ${m} ${x+s*q} ${m}L${X-s*q} ${m}Q${X} ${m} ${X} ${m+q}L${X} ${Y}`};
+  y0=dough.t;y1=book.t;
+  const d=`M${x0} ${y0}`+bend(x0,y0,x1,f[0].t+20)+`L${x1} ${f[0].b-20}`+bend(x1,f[0].b-20,x2,f[1].t+20)+`L${x2} ${f[1].b-20}`+bend(x2,f[1].b-20,xe,menu.t)+`L${xe} ${st.b-20}`+bend(xe,st.b-20,W/2,book.t);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=[[18,'var(--copper)'],[14,'var(--night)'],[2.5,'var(--copper)']].map(([w,s])=>`<path d="${d}" stroke="${s}" stroke-width="${w}"/>`).join('');
+  paths=$$('path',svg);len=paths[0].getTotalLength();paths.forEach(p=>p.style.strokeDasharray=len);grow();
+}
+function grow(){if(!len)return;const y=scrollY+innerHeight*.78,k=G.reduced?1:Math.min(1,Math.max(0,(y-y0)/(y1-y0)));paths.forEach(p=>p.style.strokeDashoffset=len*(1-k))}
+let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;grow()})},{passive:true});
+new ResizeObserver(()=>line()).observe(main);
+})();
+</script>
+</body>
+</html>

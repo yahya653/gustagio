@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gustaggio Website-Benchmark: heute und zwei Entwürfe</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/g.webp">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/core.css">
+<style>
+:root{--ink:#302223;--paper:#eef0e6;--olive:#544d30;--wine:#7a1f1c;--copper:#d9a27e;--night:#1e1916;--line:#c3c4ad;--pad:clamp(1.25rem,5vw,5rem)}
+body{background:var(--paper);color:var(--ink);font:400 1.12rem/1.55 'Jost',sans-serif}
+h1,h2{font:400 clamp(2.3rem,5vw,4.4rem)/1.04 'Poiret One',sans-serif;text-wrap:balance}
+h3{font-weight:500;font-size:1.35rem;line-height:1.3}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+section{padding:clamp(3.5rem,7vw,6.5rem) var(--pad)}
+section>h2{max-width:18ch}section>h2+p{max-width:62ch;margin:1rem 0 2.2rem}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:.6rem 1.6rem;background:var(--wine);color:#fff;text-decoration:none;font-weight:500;border:0;border-radius:99px}
+.btn:hover{background:#5c1412}
+.seg{display:inline-flex;border:1.5px solid currentColor;border-radius:99px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:none;min-height:46px;padding:.4rem 1.3rem}
+.intro{background:var(--night);color:#f6dfcd;padding-top:2rem}
+.intro>img{width:220px;margin-bottom:clamp(2rem,5vw,4rem)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem 3rem;margin-bottom:1.8rem}
+.bar h1{max-width:15ch}
+.intro .seg button[aria-pressed=true]{background:var(--copper);color:#1e1310}
+.cmp{position:relative;aspect-ratio:1279/809;overflow:hidden;border-radius:14px;--x:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .new{clip-path:inset(0 0 0 var(--x))}
+.cmp::after{content:"";position:absolute;inset:0 auto 0 var(--x);width:3px;margin-left:-1.5px;background:#fff}
+.cmp i{position:absolute;left:var(--x);top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;z-index:2;font-size:1.3rem}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.cmp input:focus-visible~i{outline:4px solid var(--copper)}
+.cmp span{position:absolute;bottom:1rem;background:#1e1916d9;padding:.3rem .9rem;border-radius:99px;z-index:2}
+.cmp span:nth-of-type(1){left:1rem}.cmp span:nth-of-type(2){right:1rem}
+.drafts{display:grid;gap:clamp(3rem,7vw,6rem)}
+.draft{display:grid;grid-template-columns:1fr 1.7fr;gap:2rem clamp(2rem,5vw,5rem);align-items:center}
+.draft:nth-child(2){grid-template-columns:1.7fr 1fr}.draft:nth-child(2) .shots{order:-1}
+.draft h3{font:400 clamp(2rem,3.4vw,3rem)/1.05 'Poiret One',sans-serif;margin-bottom:.8rem}
+.draft ul{margin:1.1rem 0 1.6rem}.draft li{padding:.55rem 0;border-top:1px solid var(--line)}
+.shots{position:relative;padding:0 9% 7% 0;display:block}
+.shots img:first-child{border-radius:12px;width:100%}
+.shots img:last-child{position:absolute;right:0;bottom:0;width:22%;border-radius:16px;border:5px solid var(--ink)}
+.way{background:var(--olive);color:#f1f3e8}
+.way ol{display:flex;flex-wrap:wrap;gap:.7rem;margin:.7rem 0 2rem}
+.way li{padding:.75rem 1.2rem;border:1.5px solid #a9a67a;border-radius:99px}
+.way li.goal{background:#f1f3e8;color:var(--ink);border-color:#f1f3e8;font-weight:500}
+.calc{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem 5rem;align-items:center}
+.calc label{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;margin-bottom:1rem}
+.calc input{grid-column:1/-1;width:100%;accent-color:var(--wine);height:32px}
+.calc output{font-weight:500}
+.sum{background:var(--ink);color:#f6dfcd;border-radius:20px;padding:clamp(1.5rem,4vw,3rem)}
+.sum strong{display:block;font:400 clamp(2.8rem,6vw,5rem)/1 'Poiret One',sans-serif;margin:.4rem 0;font-variant-numeric:tabular-nums}
+.find{background:#fff}
+.find .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.find dl{margin-top:1.8rem}
+.row{display:grid;grid-template-columns:1.1fr 1.6fr 1.6fr;gap:.4rem 2.5rem;padding:1.2rem 0;border-top:1px solid var(--line)}
+.row[hidden]{display:none}
+.row dt{font-weight:500;font-size:1.2rem;line-height:1.3}
+.tag{display:inline-block;margin-top:.45rem;font-size:1rem;font-weight:400;padding:.1rem .75rem;border-radius:99px;background:#dfe6cb;color:#33401a}
+.tag.todo{background:#f7dcd2;color:#6d1b12}
+.fine{margin-top:2rem;max-width:75ch;font-size:1.02rem}
+@media (max-width:800px){.draft,.draft:nth-child(2),.calc,.row{grid-template-columns:1fr}.draft:nth-child(2) .shots{order:0}.cmp{aspect-ratio:4/5}.cmp img{object-position:50% 50%}.find .seg{border-radius:20px}}
+</style>
+</head>
+<body>
+<section class="intro">
+  <img src="assets/img/logo.webp" width="768" height="140" alt="Gustaggio">
+  <div class="bar"><h1>Vom Hingucker zum gedeckten Tisch</h1>
+    <div class="seg" role="group" aria-label="Entwurf im Vergleich"><button data-v="a" aria-pressed="true">Entwurf A</button><button data-v="b" aria-pressed="false">Entwurf B</button></div></div>
+  <div class="cmp" id="cmp"><img src="assets/img/shot-heute.webp" alt="Startseite von gustaggio.de am 26.12.2026"><img class="new" id="new" src="assets/img/shot-a.webp" alt="Startseite Entwurf A">
+    <span>Heute</span><span id="newl">Entwurf A</span><input type="range" min="0" max="100" value="50" aria-label="Vergleich zwischen heute und Entwurf verschieben"><i aria-hidden="true">↔</i></div>
+</section>
+
+<section><h2>Zwei Richtungen für dasselbe Ziel</h2><p>Beide Entwürfe sind klickbar und nutzen Ihr Logo, Ihre Fotos und Ihre aktuelle Speisekarte. Sie unterscheiden sich darin, womit sie den Gast abholen.</p>
+<div class="drafts">
+  <article class="draft"><div><h3>A: Der Vorhang</h3><p>Der Streifenstoff Ihrer Speisekarte öffnet sich und gibt den Blick auf den Parmesanlaib frei. Der Gast reserviert in einem einzigen Satz.</p>
+    <ul><li>Passt zu Gästen, die schon wissen, dass sie kommen wollen</li><li>Kürzester Weg zur Buchung, direkt im ersten Bild</li><li>Speisekarte mit Fotos, Filtern und Merkliste</li></ul><a class="btn" href="entwurf-a.html">Entwurf A öffnen</a></div>
+    <a class="shots" href="entwurf-a.html" aria-label="Entwurf A öffnen"><img src="assets/img/shot-a.webp" alt="" loading="lazy"><img src="assets/img/shot-a-m.webp" alt="" loading="lazy"></a></article>
+  <article class="draft"><div><h3>B: Die Linie</h3><p>Die dreifache Linie aus Ihrem Logo führt durch die ganze Seite bis zum Tisch. Am Anfang steht ein Teller, den man drehen kann.</p>
+    <ul><li>Passt zu Gästen, die von Instagram kommen und noch stöbern</li><li>Appetit zuerst, danach die Reservierung in drei Griffen</li><li>Linienplan mit den drei Lokalen</li></ul><a class="btn" href="entwurf-b.html">Entwurf B öffnen</a></div>
+    <a class="shots" href="entwurf-b.html" aria-label="Entwurf B öffnen"><img src="assets/img/shot-b.webp" alt="" loading="lazy"><img src="assets/img/shot-b-m.webp" alt="" loading="lazy"></a></article>
+</div></section>
+
+<section class="way"><h2>So kommt ein Gast am Handy zum Tisch</h2><p>Gezählt sind die Tipps ab dem ersten Bild, bis die Buchung startet. In den Entwürfen sind zwei Personen, heute und Leonberg vorausgewählt.</p>
+  <h3>Heute: drei Tipps, danach eine fremde Seite</h3><ol><li>Menü öffnen</li><li>„Reservierung“ aufklappen</li><li>Ort wählen</li><li class="goal">Buchung auf visito.me</li></ol>
+  <h3>Entwurf A: ein Tipp, der Gast bleibt auf der Seite</h3><ol><li>„Tisch reservieren“</li><li class="goal">Buchung im eigenen Fenster</li></ol>
+  <h3>Entwurf B: zwei Tipps, das Gericht ist schon vorgemerkt</h3><ol><li>„Darauf einen Tisch“</li><li>„Tisch reservieren“</li><li class="goal">Buchung im eigenen Fenster</li></ol></section>
+
+<section><h2>Was ein paar Tische mehr ausmachen</h2><p>Eine Beispielrechnung, keine Prognose. Ersetzen Sie die Werte durch Ihre Zahlen aus Visito und Google Analytics.</p>
+  <div class="calc"><form id="calc">
+    <label>Besucher der Website im Monat<output></output><input type="range" name="v" min="500" max="20000" step="100" value="4000"></label>
+    <label>Davon reservieren heute<output></output><input type="range" name="a" min="0.5" max="15" step="0.5" value="3" data-u=" %"></label>
+    <label>Davon reservieren künftig<output></output><input type="range" name="b" min="0.5" max="15" step="0.5" value="4" data-u=" %"></label>
+    <label>Gäste pro Tisch<output></output><input type="range" name="p" min="1" max="8" step="0.5" value="2.5"></label>
+    <label>Umsatz pro Gast<output></output><input type="range" name="e" min="10" max="80" step="1" value="28" data-u=" €"></label></form>
+    <div class="sum" aria-live="polite"><span>Unterschied im Monat</span><strong id="eur"></strong><span id="tab"></span></div></div></section>
+
+<section class="find"><h2>Was wir auf gustaggio.de gefunden haben</h2><p>Geprüft am 26. Dezember 2026 von außen: Startseite, Unterseiten, Quelltext und Antwort des Servers.</p>
+  <div class="seg" id="ff" role="group" aria-label="Befunde filtern"><button data-f="" aria-pressed="true">Alle</button><button data-f="u" aria-pressed="false">Mehr Gäste</button><button data-f="t" aria-pressed="false">Auffindbarkeit und Technik</button></div>
+  <dl id="rows"></dl>
+  <p class="fine">„Beim Start erledigen“ heißt: Ein Entwurf allein löst das nicht, es braucht noch eine Angabe oder Änderung.</p></section>
+
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const R=[
+['u','Kein Reservierungsknopf im ersten Bild','Am Handy sieht der Gast Foto, Slogan und ein Menüsymbol. Die Buchung gibt es, sie liegt aber zwei Ebenen tief.','Reservierung steht im ersten Bild und wandert beim Scrollen als Leiste mit.',1],
+['u','Umweg auf der Startseite','Die Knöpfe „Reservierung Leonberg“, „Sindelfingen“ und „Herrenberg“ führen zur Standortseite statt zur Buchung.','Jeder Reservierungsknopf öffnet sofort die Buchung des gewählten Lokals.',1],
+['u','Speisekarte nur als PDF','Keine Gerichtefotos an der Karte, am Handy muss man zoomen.','Alle Speisen als lesbare Karte mit Preisen und Merkliste. In A mit Filtern und Fotos zu neun Gerichten.',1],
+['u','Telefonnummern nicht antippbar','Auf der Startseite ist keine der drei Nummern mit der Telefon-App verknüpft.','Ein Tipp startet den Anruf im gewählten Lokal.',1],
+['u','Karte nur als externer Link','Der Standort öffnet Google Maps in einem anderen Tab.','Karte auf der Seite, Route und „Nächstes Lokal finden“.',1],
+['u','Facebook-Link führt zur Suche','Instagram ist richtig verlinkt. Der Facebook-Link öffnet nur eine Suchergebnisseite.','Instagram ist eingebaut. Für Facebook brauchen wir die richtige Adresse.',0],
+['t','Reste der Designvorlage im Quelltext','Ein verstecktes Formular enthält „Book a Table“, die Nummer (212) 555-6767 und Lorem ipsum.','In den Entwürfen nicht vorhanden.',1],
+['t','Seite gibt sich als englisch aus','Sprache en-US, Titel „Home - Gustaggio“ und keine Suchmaschinen-Beschreibung.','Deutsch ausgezeichnet, mit Titel und Beschreibung.',1],
+['t','Restaurantdaten fehlen für Google','Kein Restaurant-Eintrag in den strukturierten Daten gefunden.','In Entwurf A sind alle drei Lokale mit Zeiten und Buchungslink hinterlegt.',1],
+['t','Bilder ohne Beschreibung','16 von 17 Bildern der Startseite haben keinen Alternativtext.','Inhaltliche Bilder sind beschrieben.',1],
+['t','Viele Einzelteile beim Laden','Knapp 100 Dateianfragen auf der Startseite.','Eine HTML-Datei, zwei Stildateien, ein Skript, dazu Bilder und Schriften.',1]];
+$('#rows').innerHTML=R.map(r=>`<div class="row" data-c="${r[0]}"><dt>${r[1]}<br><span class="tag ${r[4]?'':'todo'}">${r[4]?'Im Entwurf gelöst':'Beim Start erledigen'}</span></dt><dd>${r[2]}</dd><dd>${r[3]}</dd></div>`).join('');
+$('#ff').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#ff button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.row').forEach(x=>x.hidden=!!b.dataset.f&&x.dataset.c!==b.dataset.f)};
+const c=$('#cmp');$('input',c).oninput=e=>c.style.setProperty('--x',e.target.value+'%');
+$$('.bar .seg button').forEach(b=>b.onclick=()=>{$$('.bar .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=b.dataset.v;$('#new').src=`assets/img/shot-${v}.webp`;$('#new').alt='Startseite '+b.textContent;$('#newl').textContent=b.textContent});
+const f=$('#calc'),n=x=>x.toLocaleString('de-DE');
+function calc(){$$('input',f).forEach(i=>$('output',i.parentElement).textContent=n(+i.value)+(i.dataset.u||''));
+  const t=Math.round(f.v.value*(f.b.value-f.a.value)/100),e=Math.round(t*f.p.value*f.e.value);
+  $('#eur').textContent=n(e)+' €';$('#tab').textContent=`Umsatz bei ${n(t)} ${Math.abs(t)===1?'Tisch':'Tischen'} ${t<0?'weniger':'mehr'}`.replace('-','')}
+f.oninput=calc;calc();
+})();
+</script>
+</body>
+</html>
