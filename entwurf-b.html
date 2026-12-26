@@ -7,10 +7,9 @@
 <meta name="description" content="Gericht aussuchen, Lokal wählen, Tisch reservieren: Gustaggio in Leonberg, Sindelfingen und Herrenberg.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1e1916">
-<link rel="icon" href="assets/img/g.webp">
-<link rel="preload" as="image" href="assets/img/pizza-parma.webp">
-<link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/core.css">
+<link rel="icon" href="g.webp">
+<link rel="stylesheet" href="schrift-b.css">
+<link rel="stylesheet" href="core.css">
 <style>
 :root{
   --night:#1e1916;--wood:#33291f;--copper:#d9a27e;--shine:#f6dfcd;--basil:#7f9a55;--tomato:#c23a22;
@@ -144,7 +143,7 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem}footer.site nav a{p
 </head>
 <body>
 <a class="skip" href="#karte">Zur Speisekarte</a>
-<header class="top"><a href="#start"><img src="assets/img/logo.webp" width="768" height="140" alt="Gustaggio, Pizzathek, Pastaria und Bar"></a>
+<header class="top"><a href="#start"><img src="logo.webp" width="768" height="140" alt="Gustaggio, Pizzathek, Pastaria und Bar"></a>
   <nav aria-label="Hauptmenü"><a href="#karte">Speisekarte</a><a href="#lokale">Lokale</a><a class="btn" href="#tisch">Tisch reservieren</a></nav></header>
 <main>
 <svg id="linea" aria-hidden="true"></svg>
@@ -157,9 +156,9 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem}footer.site nav a{p
 </section>
 
 <section class="dough">
-  <div class="step"><figure data-line="r"><img src="assets/img/teigwurf.webp" alt="Pizzaiolo wirft einen Teigfladen in die Luft" loading="lazy"></figure>
+  <div class="step"><figure data-line="r"><img src="teigwurf.webp" alt="Pizzaiolo wirft einen Teigfladen in die Luft" loading="lazy"></figure>
     <div><h2>48 Stunden macht der Teig gar nichts</h2><p>Er ruht. Danach ziehen wir ihn von Hand auf 38 Zentimeter, belegen ihn mit San-Marzano-Tomaten und Fior di Latte und backen ihn im Steinofen.</p></div></div>
-  <div class="step"><figure data-line="l"><img src="assets/img/pastaria.webp" alt="Pastaria mit getrockneten Peperoncini und Maiskolben" loading="lazy"></figure>
+  <div class="step"><figure data-line="l"><img src="pastaria.webp" alt="Pastaria mit getrockneten Peperoncini und Maiskolben" loading="lazy"></figure>
     <div><h2>Die Pasta entsteht jeden Tag neu</h2><p>Aus Hartweizengrieß und Ei, in unserer Pastaria. Am liebsten schwenken wir sie direkt im Parmesanlaib.</p></div></div>
 </section>
 
@@ -188,11 +187,11 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem}footer.site nav a{p
   </form>
 </section>
 </main>
-<footer class="site"><img src="assets/img/logo.webp" width="768" height="140" alt="Gustaggio" style="width:210px" loading="lazy">
+<footer class="site"><img src="logo.webp" width="768" height="140" alt="Gustaggio" style="width:210px" loading="lazy">
   <nav aria-label="Rechtliches"><a href="https://www.instagram.com/gustaggio/" target="_blank" rel="noopener">Instagram</a><a href="https://gustaggio.de/jobs/">Jobs</a><a href="mailto:info@gustaggio.de">info@gustaggio.de</a><a href="https://gustaggio.de/impressum/">Impressum</a><a href="https://gustaggio.de/datenschutz/">Datenschutz</a></nav></footer>
 <div class="dock" id="dock"><span id="dock-t"></span><button class="btn" data-book>Reservieren</button></div>
 
-<script src="assets/core.js"></script>
+<script src="core.js"></script>
 <script>
 (function(){
 const {LOC,MENU,PDF,DAYS,state,set,on,$,$$}=G;
@@ -201,7 +200,7 @@ $$('[data-pdf]').forEach(e=>e.href=PDF[e.dataset.pdf]);
 /* Drehteller: ziehen, wischen, Pfeiltasten */
 const dishes=['Parma','Pescatore','Antipasto della Casa','La Campagnola','Margherita','Vitello Tonnato','Dolce Rosso','Spaghettoni nel Parmigiano'].map(n=>MENU.flatMap(c=>c.items).find(d=>d.name===n));
 const N=dishes.length,step=360/N,disc=$('#disc'),mobile=matchMedia('(max-width:860px)');
-const plates=dishes.map((d,i)=>{const b=document.createElement('button');b.type='button';b.className='plate';b.setAttribute('aria-label',d.name);b.innerHTML=`<img src="assets/img/${d.img}.webp" alt="" draggable="false" ${i>2&&i<N-1?'loading="lazy"':''}>`;b.tabIndex=-1;b.onclick=()=>{if(!moved)go(i)};disc.append(b);return b});
+const plates=dishes.map((d,i)=>{const b=document.createElement('button');b.type='button';b.className='plate';b.setAttribute('aria-label',d.name);b.innerHTML=`<img src="${d.img}.webp" alt="" draggable="false" ${i>2&&i<N-1?'loading="lazy"':''}>`;b.tabIndex=-1;b.onclick=()=>{if(!moved)go(i)};disc.append(b);return b});
 let rot=G.reduced?0:-150,target=0,cur=-1,drag=null,moved=false,raf=0,last=0;
 function paint(){
   const base=mobile.matches?90:180,R=disc.clientWidth*.326;
@@ -243,7 +242,7 @@ let shown='';
 function spot(){
   $$('#net button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===state.loc));
   if(shown===state.loc)return;shown=state.loc;const L=LOC[shown],s=$('#spot');s.classList.remove('map');
-  s.innerHTML=`<img src="assets/img/${L.img}.webp" alt="Gastraum Gustaggio ${L.name}"><div class="card"><p>${L.street}, ${L.city}<br>${L.hint}<br>So bis Do 11:30 bis 23:00, Fr und Sa bis 23:30 Uhr</p>
+  s.innerHTML=`<img src="${L.img}.webp" alt="Gastraum Gustaggio ${L.name}"><div class="card"><p>${L.street}, ${L.city}<br>${L.hint}<br>So bis Do 11:30 bis 23:00, Fr und Sa bis 23:30 Uhr</p>
   <div class="acts"><button class="btn" data-book="${shown}">Tisch reservieren</button><a class="btn line" href="${G.telHref(L.tel)}">${L.tel}</a><a class="btn line" href="${G.routeHref(L)}" target="_blank" rel="noopener">Route planen</a><button class="btn line" type="button" data-map title="Lädt Google Maps und überträgt dabei Daten an Google">Google-Karte laden</button></div></div>`;
   $('[data-map]',s).onclick=e=>{e.target.remove();const h=document.createElement('div');s.prepend(h);G.loadMap(h,shown);s.classList.add('map')};
 }

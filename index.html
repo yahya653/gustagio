@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gustaggio Website-Benchmark: heute und zwei Entwürfe</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="assets/img/g.webp">
-<link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/core.css">
+<link rel="icon" href="g.webp">
+<link rel="stylesheet" href="schrift-b.css">
+<link rel="stylesheet" href="core.css">
 <style>
 :root{--ink:#302223;--paper:#eef0e6;--olive:#544d30;--wine:#7a1f1c;--copper:#d9a27e;--night:#1e1916;--line:#c3c4ad;--pad:clamp(1.25rem,5vw,5rem)}
 body{background:var(--paper);color:var(--ink);font:400 1.12rem/1.55 'Jost',sans-serif}
@@ -66,10 +66,10 @@ section>h2{max-width:18ch}section>h2+p{max-width:62ch;margin:1rem 0 2.2rem}
 </head>
 <body>
 <section class="intro">
-  <img src="assets/img/logo.webp" width="768" height="140" alt="Gustaggio">
+  <img src="logo.webp" width="768" height="140" alt="Gustaggio">
   <div class="bar"><h1>Vom Hingucker zum gedeckten Tisch</h1>
     <div class="seg" role="group" aria-label="Entwurf im Vergleich"><button data-v="a" aria-pressed="true">Entwurf A</button><button data-v="b" aria-pressed="false">Entwurf B</button></div></div>
-  <div class="cmp" id="cmp"><img src="assets/img/shot-heute.webp" alt="Startseite von gustaggio.de am 26.12.2026"><img class="new" id="new" src="assets/img/shot-a.webp" alt="Startseite Entwurf A">
+  <div class="cmp" id="cmp"><img src="shot-heute.webp" alt="Startseite von gustaggio.de am 26.12.2026"><img class="new" id="new" src="shot-a.webp" alt="Startseite Entwurf A">
     <span>Heute</span><span id="newl">Entwurf A</span><input type="range" min="0" max="100" value="50" aria-label="Vergleich zwischen heute und Entwurf verschieben"><i aria-hidden="true">↔</i></div>
 </section>
 
@@ -77,10 +77,10 @@ section>h2{max-width:18ch}section>h2+p{max-width:62ch;margin:1rem 0 2.2rem}
 <div class="drafts">
   <article class="draft"><div><h3>A: Der Vorhang</h3><p>Der Streifenstoff Ihrer Speisekarte öffnet sich und gibt den Blick auf den Parmesanlaib frei. Der Gast reserviert in einem einzigen Satz.</p>
     <ul><li>Passt zu Gästen, die schon wissen, dass sie kommen wollen</li><li>Kürzester Weg zur Buchung, direkt im ersten Bild</li><li>Speisekarte mit Fotos, Filtern und Merkliste</li></ul><a class="btn" href="entwurf-a.html">Entwurf A öffnen</a></div>
-    <a class="shots" href="entwurf-a.html" aria-label="Entwurf A öffnen"><img src="assets/img/shot-a.webp" alt="" loading="lazy"><img src="assets/img/shot-a-m.webp" alt="" loading="lazy"></a></article>
+    <a class="shots" href="entwurf-a.html" aria-label="Entwurf A öffnen"><img src="shot-a.webp" alt="" loading="lazy"><img src="shot-a-m.webp" alt="" loading="lazy"></a></article>
   <article class="draft"><div><h3>B: Die Linie</h3><p>Die dreifache Linie aus Ihrem Logo führt durch die ganze Seite bis zum Tisch. Am Anfang steht ein Teller, den man drehen kann.</p>
     <ul><li>Passt zu Gästen, die von Instagram kommen und noch stöbern</li><li>Appetit zuerst, danach die Reservierung in drei Griffen</li><li>Linienplan mit den drei Lokalen</li></ul><a class="btn" href="entwurf-b.html">Entwurf B öffnen</a></div>
-    <a class="shots" href="entwurf-b.html" aria-label="Entwurf B öffnen"><img src="assets/img/shot-b.webp" alt="" loading="lazy"><img src="assets/img/shot-b-m.webp" alt="" loading="lazy"></a></article>
+    <a class="shots" href="entwurf-b.html" aria-label="Entwurf B öffnen"><img src="shot-b.webp" alt="" loading="lazy"><img src="shot-b-m.webp" alt="" loading="lazy"></a></article>
 </div></section>
 
 <section class="way"><h2>So kommt ein Gast am Handy zum Tisch</h2><p>Gezählt sind die Tipps ab dem ersten Bild, bis die Buchung startet. In den Entwürfen sind zwei Personen, heute und Leonberg vorausgewählt.</p>
@@ -120,7 +120,7 @@ const R=[
 $('#rows').innerHTML=R.map(r=>`<div class="row" data-c="${r[0]}"><dt>${r[1]}<br><span class="tag ${r[4]?'':'todo'}">${r[4]?'Im Entwurf gelöst':'Beim Start erledigen'}</span></dt><dd>${r[2]}</dd><dd>${r[3]}</dd></div>`).join('');
 $('#ff').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#ff button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.row').forEach(x=>x.hidden=!!b.dataset.f&&x.dataset.c!==b.dataset.f)};
 const c=$('#cmp');$('input',c).oninput=e=>c.style.setProperty('--x',e.target.value+'%');
-$$('.bar .seg button').forEach(b=>b.onclick=()=>{$$('.bar .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=b.dataset.v;$('#new').src=`assets/img/shot-${v}.webp`;$('#new').alt='Startseite '+b.textContent;$('#newl').textContent=b.textContent});
+$$('.bar .seg button').forEach(b=>b.onclick=()=>{$$('.bar .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=b.dataset.v;$('#new').src=`shot-${v}.webp`;$('#new').alt='Startseite '+b.textContent;$('#newl').textContent=b.textContent});
 const f=$('#calc'),n=x=>x.toLocaleString('de-DE');
 function calc(){$$('input',f).forEach(i=>$('output',i.parentElement).textContent=n(+i.value)+(i.dataset.u||''));
   const t=Math.round(f.v.value*(f.b.value-f.a.value)/100),e=Math.round(t*f.p.value*f.e.value);

@@ -7,10 +7,9 @@
 <meta name="description" content="Handgezogene Steinofenpizza, hausgemachte Pasta aus dem Parmesanlaib und Bar. Tisch in Leonberg, Sindelfingen oder Herrenberg direkt online reservieren.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#544d30">
-<link rel="icon" href="assets/img/g.webp">
-<link rel="preload" as="image" href="assets/img/laib-2.webp">
-<link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/core.css">
+<link rel="icon" href="g.webp">
+<link rel="stylesheet" href="schrift-a.css">
+<link rel="stylesheet" href="core.css">
 <style>
 :root{
   --olive:#544d30;--moss:#8f8c45;--wine:#571615;--milk:#e7eadb;--earth:#302223;
@@ -162,11 +161,11 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}footer.site nav a{p
 <body>
 <a class="skip" href="#karte">Zur Speisekarte</a>
 <header class="hero" id="start">
-  <img src="assets/img/laib-2.webp" alt="Spaghettoni werden im ausgehöhlten Parmesanlaib geschwenkt" fetchpriority="high">
+  <img src="laib-2.webp" alt="Spaghettoni werden im ausgehöhlten Parmesanlaib geschwenkt" fetchpriority="high">
   <canvas id="curtain" aria-hidden="true"></canvas>
   <div class="top">
     <nav aria-label="Hauptmenü"><a href="#karte">Speisekarte</a><a href="#lokale">Lokale</a><a href="#fragen">Fragen</a></nav>
-    <a href="#start"><img src="assets/img/logo.webp" width="768" height="140" alt="Gustaggio, Pizzathek, Pastaria und Bar"></a>
+    <a href="#start"><img src="logo.webp" width="768" height="140" alt="Gustaggio, Pizzathek, Pastaria und Bar"></a>
     <p class="state" data-state></p>
   </div>
   <div class="stage">
@@ -204,10 +203,10 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}footer.site nav a{p
   <div class="craft-head"><h2 id="craft-t">Zwei Tage Ruhe, dann ab ins Feuer</h2>
     <p>Unsere Pizzathek ist einsehbar. Sie können dem Pizzaiolo also zusehen, wie aus Mehl 38 Zentimeter Pizza werden.</p></div>
   <div class="slats" id="slats">
-    <button class="slat" aria-expanded="true"><img src="assets/img/mehl.webp" alt="" loading="lazy"><strong>Mehl</strong><span><b>Gustaggio-Mehl</b>Damit beginnt jeder Teig. Danach ruht er 48 Stunden.</span></button>
-    <button class="slat" aria-expanded="false"><img src="assets/img/teig.webp" alt="" loading="lazy"><strong>Ziehen</strong><span><b>Von Hand gezogen</b>Dünn und extragroß, 38 Zentimeter im Durchmesser.</span></button>
-    <button class="slat" aria-expanded="false"><img src="assets/img/belegen.webp" alt="" loading="lazy"><strong>Belegen</strong><span><b>San Marzano und Fior di Latte</b>Beste Tomatensauce und Mozzarella, belegt nach Ihrem Wunsch.</span></button>
-    <button class="slat" aria-expanded="false"><img src="assets/img/forno.webp" alt="" loading="lazy"><strong>Backen</strong><span><b>Im Steinofen gebacken</b>Knusprig, und Sie können dabei zusehen.</span></button>
+    <button class="slat" aria-expanded="true"><img src="mehl.webp" alt="" loading="lazy"><strong>Mehl</strong><span><b>Gustaggio-Mehl</b>Damit beginnt jeder Teig. Danach ruht er 48 Stunden.</span></button>
+    <button class="slat" aria-expanded="false"><img src="teig.webp" alt="" loading="lazy"><strong>Ziehen</strong><span><b>Von Hand gezogen</b>Dünn und extragroß, 38 Zentimeter im Durchmesser.</span></button>
+    <button class="slat" aria-expanded="false"><img src="belegen.webp" alt="" loading="lazy"><strong>Belegen</strong><span><b>San Marzano und Fior di Latte</b>Beste Tomatensauce und Mozzarella, belegt nach Ihrem Wunsch.</span></button>
+    <button class="slat" aria-expanded="false"><img src="forno.webp" alt="" loading="lazy"><strong>Backen</strong><span><b>Im Steinofen gebacken</b>Knusprig, und Sie können dabei zusehen.</span></button>
   </div>
 </section>
 
@@ -234,12 +233,12 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}footer.site nav a{p
   <div class="acts"><button class="btn" data-book>Tisch reservieren</button><a class="btn line" href="https://www.instagram.com/gustaggio/" target="_blank" rel="noopener">Instagram ansehen</a></div></div></section>
 </main>
 
-<footer class="site"><img src="assets/img/logo.webp" width="768" height="140" alt="Gustaggio" style="width:210px;height:auto" loading="lazy">
+<footer class="site"><img src="logo.webp" width="768" height="140" alt="Gustaggio" style="width:210px;height:auto" loading="lazy">
   <nav aria-label="Rechtliches"><a href="https://www.instagram.com/gustaggio/" target="_blank" rel="noopener">Instagram</a><a href="https://gustaggio.de/jobs/">Jobs</a><a href="mailto:info@gustaggio.de">info@gustaggio.de</a><a href="https://gustaggio.de/impressum/">Impressum</a><a href="https://gustaggio.de/datenschutz/">Datenschutz</a></nav></footer>
 
 <div class="dock" id="dock"><p><b data-locname></b><span data-sum></span></p><a class="btn line" data-tel aria-label="Anrufen">Anrufen</a><button class="btn" data-book>Reservieren</button></div>
 
-<script src="assets/core.js"></script>
+<script src="core.js"></script>
 <script>
 (function(){
 const {LOC,MENU,PDF,DAYS,state,set,on,$,$$}=G;
@@ -261,7 +260,7 @@ let cat='pizza',flt='';
 const pane=$('#pane');
 function show(img,name){
   if(!img||pane.dataset.i===img)return; pane.dataset.i=img;
-  const i=new Image();i.alt=name;i.className='in';i.src=`assets/img/${img}.webp`;
+  const i=new Image();i.alt=name;i.className='in';i.src=`${img}.webp`;
   const old=$$('img',pane);pane.prepend(i);pane.insertBefore(i,$('figcaption',pane));
   $('figcaption',pane).textContent=name;setTimeout(()=>old.forEach(o=>o.remove()),750);
 }
@@ -271,7 +270,7 @@ function render(){
   $$('#filter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===flt));
   const list=(flt?MENU.flatMap(c=>c.items):MENU.find(c=>c.id===cat).items).filter(d=>!flt||d.tags.includes(flt));
   $('#dishes').innerHTML=list.map(d=>`<article class="dish" data-img="${d.img||''}" data-n="${d.name}">
-    ${d.img?`<img class="thumb" loading="lazy" src="assets/img/${d.img}.webp" alt="${d.name}">`:''}
+    ${d.img?`<img class="thumb" loading="lazy" src="${d.img}.webp" alt="${d.name}">`:''}
     <div><h3>${d.name}</h3><p>${d.desc}</p></div><span class="price">${G.euro(d.price)}</span>
     <button type="button" aria-pressed="${state.dishes.includes(d.name)}" aria-label="${d.name} vormerken">+</button></article>`).join('');
   const p=list.find(d=>d.img); if(p)show(p.img,p.name);
@@ -294,7 +293,7 @@ let shown='';
 function place(){
   $$('#ptabs button').forEach(b=>{const s=b.dataset.l===state.loc;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1});
   if(shown===state.loc)return;shown=state.loc;const L=LOC[shown];
-  $('#place').innerHTML=`<figure><img class="in" src="assets/img/${L.img}.webp" alt="Gastraum Gustaggio ${L.name}" loading="lazy"></figure>
+  $('#place').innerHTML=`<figure><img class="in" src="${L.img}.webp" alt="Gastraum Gustaggio ${L.name}" loading="lazy"></figure>
   <div class="info"><address><h3>${L.street}, ${L.city}</h3>${L.hint}</address>
   <dl><dt>So bis Do</dt><dd>11:30 bis 23:00 Uhr, Küche bis 22:00</dd><dt>Fr und Sa</dt><dd>11:30 bis 23:30 Uhr, Küche bis 22:30</dd></dl>
   <div class="acts"><button class="btn" data-book="${shown}">Tisch reservieren</button><a class="btn line" href="${G.telHref(L.tel)}">${L.tel}</a><a class="btn line" href="${G.routeHref(L)}" target="_blank" rel="noopener">Route planen</a></div>
